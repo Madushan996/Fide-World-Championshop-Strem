@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIDE World Championship Live</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="app.ico">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <div class="event" id="event">World Chess Championship</div>
+    <div class="sub" id="sub">Connecting to the Lichess broadcast…</div>
+  </div>
+  <div class="status">
+    <span class="badge" id="liveBadge">…</span>
+    <span class="conn" id="conn" title="Broadcast connection">connecting</span>
+    <button id="syncNow" class="small" title="Check the broadcast for new moves now">Sync now</button>
+    <button id="quitApp" class="small danger" title="Close the viewer and stop every engine">Quit</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="boardCol">
+    <div class="player" id="playerTop"></div>
+    <div class="boardRow">
+      <div class="bars" id="bars"></div>
+      <div class="boardWrap">
+        <div class="board" id="board"></div>
+        <svg class="arrows" id="arrows" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+    <div class="player" id="playerBottom"></div>
+    <div class="controls">
+      <button id="first" title="Start (Home)">&#x23EE;</button>
+      <button id="prev" title="Previous move (Left)">&#x25C0;</button>
+      <button id="next" title="Next move (Right)">&#x25B6;</button>
+      <button id="last" title="Latest move (End)">&#x23ED;</button>
+      <button id="live" class="liveBtn" title="Follow the game live (L)">Live</button>
+      <span class="spacer"></span>
+      <button id="arrowsBtn" class="toggle on" title="Engine best-move arrows (A)">Arrows</button>
+      <button id="flip" title="Flip board (F)">Flip</button>
+    </div>
+  </section>
+
+  <section class="sideCol">
+    <div class="panel video" id="videoPanel">
+      <div class="panelHead">
+        <span id="videoTitle">Live video</span>
+        <span class="videoBtns">
+          <button class="small" id="videoLink" title="Watch another YouTube video or stream">Change</button>
+          <button class="small" id="videoToggle">Hide</button>
+        </span>
+      </div>
+      <div class="videoBox" id="videoBox"><div class="videoMsg" id="videoMsg">Looking for the live stream…</div></div>
+    </div>
+    <div class="engHead">
+      <span class="engHeadTitle">Engines</span><span class="hint" id="engineCount"></span>
+      <span class="spacer"></span>
+      <button class="small" id="allOn" title="Switch every engine on (starts their processes)">All on</button>
+      <button class="small" id="allOff" title="Stop every engine's analysis (processes stay loaded)">All off</button>
+      <button class="small danger" id="killAll" title="End every engine process at once (use if the computer is slow)">Kill all</button>
+    </div>
+    <div class="engines" id="engines"></div>
+    <div class="panel">
+      <div class="panelHead"><span>Evaluation by move</span><span class="hint">white advantage up · click to jump</span></div>
+      <svg class="graph" id="graph" viewBox="0 0 600 150" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="panel moves">
+      <div class="panelHead"><span id="opening">Moves</span><span class="hint" id="moveCount"></span></div>
+      <div class="moveList" id="moveList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="source"></span>
+  <span class="localOnly">Engines analyse the position shown on the board · ← → to step through the game · L to follow live</span>
+  <span class="webOnly">Stockfish 19 runs in your browser (WebAssembly lite build by
+    <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">stockfish.js</a>,
+    <a href="engine/Copying.txt" target="_blank">GPLv3</a>) · pieces by Colin M.L. Burnett · game data: Lichess ·
+    video: FIDE on YouTube · ← → step through the game, L follow live</span>
+</footer>
+<div class="closed" id="closed" hidden>
+  <div><h2>The viewer is closed</h2><p>Every engine has been stopped. Start it again from the desktop shortcut.</p></div>
+</div>
+<script>window.SITE_CONFIG = {"broadcastUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d", "engines": [{"id": "sf19", "name": "Stockfish 19 (in your browser)", "color": "#5fbf7a", "script": "engine/stockfish-19-lite-single.js", "options": {"Hash": 32}, "enabled": false}], "videoId": "1jp9m-wZcOU", "videoTitle": "\ud83c\uddee\ud83c\uddf3 Gukesh \ud83c\udd9a Sindarov \ud83c\uddfa\ud83c\uddff | Game 6 | Salesforce FIDE World Championship 2026 | No Commentary"};
+window.PIECE_BASE = "pieces/";</script>
+<script type="module" src="web-backend.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
