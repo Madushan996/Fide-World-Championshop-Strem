@@ -218,7 +218,9 @@ function renderEngines() {
     }
     $("score-" + e.id).textContent = ev ? scoreText(ev) : "…";
     $("pv-" + e.id).innerHTML = ev ? (ev.terminal ? "game over" : pvHtml(ev, e.color))
-      : e.status === "starting" ? "starting…" : "thinking…";
+      : e.status === "starting"
+        ? (backend.mode === "web" ? "downloading and starting the engine (first time only; can take a minute)…" : "starting…")
+        : "thinking…";
     $("meta-" + e.id).textContent = ev && ev.depth
       ? `depth ${ev.depth}${ev.seldepth ? "/" + ev.seldepth : ""} · ${fmtNum(ev.nps)} nps · ${fmtNum(ev.nodes)} nodes` : "";
   }

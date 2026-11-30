@@ -185,7 +185,7 @@ window.WebBackend = function (emit) {
         this.worker = w;
         w.onmessage = (ev) => String(ev.data).split("\n").forEach((l) => this.onLine(l.trim()));
         w.onerror = (ev) => { ev.preventDefault(); if (this.worker === w) this.crash(ev.message || "error"); };
-        const ok = this.waitFor("uciok", 30000);
+        const ok = this.waitFor("uciok", 180000);   // the first start downloads the engine (NARC: 8 MB)
         this.send("uci");
         await ok;
         for (const [k, v] of Object.entries(this.options)) this.send(`setoption name ${k} value ${v}`);
